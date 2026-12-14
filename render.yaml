@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: eventradar-ai-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    plan: starter
+    disk:
+      name: eventradar-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DATABASE_URL
+        value: sqlite:////var/data/eventradar.db
+      - key: TINYFISH_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
